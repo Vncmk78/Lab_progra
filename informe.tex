@@ -1,0 +1,171 @@
+\documentclass[12pt,a4paper]{article}
+
+% Paquetes básicos
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+% Datos de portada
+\title{Informe: Conceptos de Programación Orientada a Objetos}
+\author{Vicente Santin}
+\date{\today}
+
+\begin{document}
+
+% ==========================
+% PORTADA
+% ==========================
+\maketitle
+\begin{center}
+\vspace{2cm}
+\textbf{Universidad Catolica de Temuco}\\[0.2cm]
+Asignatura: Programación 2\\[0.2cm]
+Profesor: Guido Mellado\\[1cm]
+\vfill
+\textbf{Compilado en \LaTeX}\\
+\end{center}
+\newpage
+
+% ==========================
+% INTRODUCCIÓN
+% ==========================
+\section{Introducción}
+En este informe se abordarán los conceptos fundamentales y avanzados de la Programación Orientada a Objetos (POO), incluyendo la herencia, las clases abstractas, el polimorfismo, las interfaces y el orden de resolución de métodos (MRO, por sus siglas en inglés).  
+Estos conceptos son esenciales para la creación de software modular, reutilizable y fácil de mantener.
+
+% ==========================
+% HERENCIA
+% ==========================
+\section{Herencia}
+La \textbf{herencia} permite que una clase (denominada \textit{subclase}) herede atributos y métodos de otra clase (\textit{superclase}).  
+Esto favorece la reutilización del código y la organización jerárquica de las clases.
+
+\subsection*{Ejemplo en Python}
+\begin{verbatim}
+class Animal:
+    def hablar(self):
+        print("Sonido genérico")
+
+class Perro(Animal):
+    def hablar(self):
+        print("Guau!")
+\end{verbatim}
+
+\noindent
+En este ejemplo, la clase \texttt{Perro} hereda de \texttt{Animal} y redefine el método \texttt{hablar}, mostrando un comportamiento más específico.
+
+\begin{itemize}
+  \item Promueve la reutilización de código.
+  \item Permite crear jerarquías de clases.
+  \item Facilita la extensión de funcionalidades.
+\end{itemize}
+
+% ==========================
+% CLASES ABSTRACTAS
+% ==========================
+\section{Clases Abstractas}
+Una \textbf{clase abstracta} define una interfaz común, pero no puede ser instanciada directamente.  
+Sirve como base para otras clases que implementarán sus métodos abstractos.
+
+\subsection*{Ejemplo}
+\begin{verbatim}
+from abc import ABC, abstractmethod
+
+class Figura(ABC):
+    @abstractmethod
+    def area(self):
+        pass
+\end{verbatim}
+
+\noindent
+Aquí, \texttt{Figura} es una clase abstracta que obliga a las subclases a definir el método \texttt{area}.
+
+% ==========================
+% POLIMORFISMO
+% ==========================
+\section{Polimorfismo}
+El \textbf{polimorfismo} permite que diferentes clases respondan al mismo método de formas distintas.
+
+\subsection*{Ejemplo}
+\begin{verbatim}
+class Gato(Animal):
+    def hablar(self):
+        print("Miau!")
+
+animales = [Perro(), Gato()]
+for a in animales:
+    a.hablar()
+\end{verbatim}
+
+\noindent
+Aunque ambos objetos implementan el método \texttt{hablar}, su comportamiento es diferente según la clase.
+
+% ==========================
+% INTERFACES
+% ==========================
+\section{Interfaces}
+En muchos lenguajes, una \textbf{interfaz} define métodos que una clase debe implementar.  
+Python no tiene interfaces puras, pero puede simularlas usando clases abstractas.
+
+\subsection*{Ejemplo}
+\begin{verbatim}
+class Volador(ABC):
+    @abstractmethod
+    def volar(self):
+        pass
+
+class Pajaro(Volador):
+    def volar(self):
+        print("El pájaro vuela")
+\end{verbatim}
+
+\noindent
+Esto garantiza que cualquier clase que implemente la interfaz \texttt{Volador} debe tener el método \texttt{volar()}.
+
+% ==========================
+% METHOD RESOLUTION ORDER (MRO)
+% ==========================
+\section{Method Resolution Order (MRO)}
+El \textbf{MRO} es el orden en que Python busca los métodos en una jerarquía de clases múltiples.
+
+\subsection*{Ejemplo}
+\begin{verbatim}
+class A: pass
+class B(A): pass
+class C(A): pass
+class D(B, C): pass
+
+print(D.__mro__)
+\end{verbatim}
+
+\noindent
+El resultado muestra el orden de búsqueda de métodos:
+\[
+D \rightarrow B \rightarrow C \rightarrow A \rightarrow object
+\]
+
+\noindent
+Python utiliza el algoritmo \textbf{C3 linearization} para determinar este orden.
+
+% ==========================
+% CONCLUSIONES
+% ==========================
+\section{Conclusiones}
+Los conceptos de herencia, polimorfismo, clases abstractas e interfaces permiten crear programas más estructurados y flexibles.  
+El conocimiento del MRO es esencial cuando se trabaja con herencia múltiple, ya que determina el comportamiento final del programa.
+
+% ==========================
+% REFERENCIAS
+% ==========================
+\section{Referencias}
+\begin{itemize}
+    \item Lutz, M. (2013). \textit{Learning Python}. O'Reilly Media.
+    \item Python Software Foundation. \textit{The Python Language Reference}. Disponible en: \url{https://docs.python.org/3/}
+\end{itemize}
+
+\end{document}
